@@ -255,7 +255,7 @@ export default function TestPage() {
             >
               <div className="bg-[#111827] rounded-2xl border border-white/10 overflow-hidden">
                 <div className="px-4 py-3 border-b border-white/10">
-                  <p className="text-xs font-semibold text-[#64748B] uppercase tracking-widest">
+                  <p className="text-xs font-semibold text-[#64748B] tracking-normal">
                     Problems ({problems.length})
                   </p>
                 </div>
@@ -444,7 +444,7 @@ export default function TestPage() {
                         className="border border-white/10 rounded-xl overflow-hidden mb-3"
                       >
                         <div className="bg-white/5 px-4 py-2 border-b border-white/10">
-                          <span className="text-xs font-semibold text-[#64748B] uppercase tracking-widest">
+                          <span className="text-xs font-semibold text-[#64748B] tracking-normal">
                             Example {i + 1}
                           </span>
                         </div>
@@ -465,7 +465,7 @@ export default function TestPage() {
 
                     <div className="flex items-center gap-2 text-[#64748B] text-sm">
                       <Zap className="w-4 h-4 text-[#F59E0B]" />
-                      Test Mode — no hints. Submit when ready.
+                      Test Mode, no hints. Submit when ready.
                     </div>
                   </div>
 
@@ -696,7 +696,7 @@ export default function TestPage() {
                       </div>
                     )}
 
-                    {/* Optimal Solution — only shows after submission */}
+                    {/* Optimal Solution, only shows after submission */}
                     {optimalSolution && (
                       <motion.div
                         initial={{ opacity: 0, y: 10 }}

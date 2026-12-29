@@ -161,7 +161,7 @@ export default function SignUpPage() {
           {/* Divider */}
           <div className="flex items-center gap-4 mb-6">
             <div className="flex-1 h-px bg-white/10" />
-            <span className="text-[#64748B] text-xs uppercase tracking-widest">
+            <span className="text-[#64748B] text-xs tracking-normal">
               or
             </span>
             <div className="flex-1 h-px bg-white/10" />

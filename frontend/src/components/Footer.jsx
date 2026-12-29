@@ -2,25 +2,16 @@ import { Link } from "react-router-dom";
 import { Brain } from "lucide-react";
 
 const footerLinks = {
+  // Only routes that exist in App.jsx. Everything else was linking to pages
+  // that were never built, which is worse than having no footer nav at all.
   Product: [
     { label: "Learn Mode", path: "/learn" },
     { label: "Test Mode", path: "/test" },
-    { label: "Opportunities", path: "/opportunities" },
   ],
-  Company: [
-    { label: "About", path: "/about" },
-    { label: "Blog", path: "/blog" },
-    { label: "Careers", path: "/careers" },
-  ],
-  Support: [
-    { label: "Documentation", path: "/docs" },
-    { label: "Community", path: "/community" },
-    { label: "Contact", path: "/contact" },
-  ],
-  Legal: [
-    { label: "Privacy Policy", path: "/privacy" },
-    { label: "Terms of Service", path: "/terms" },
-    { label: "Cookie Policy", path: "/cookies" },
+  Account: [
+    { label: "Sign in", path: "/login" },
+    { label: "Create an account", path: "/signup" },
+    { label: "Your progress", path: "/stats" },
   ],
 };
 
@@ -96,7 +87,7 @@ export default function Footer() {
           {/* Links */}
           {Object.entries(footerLinks).map(([category, links]) => (
             <div key={category}>
-              <h4 className="text-sm font-semibold text-white uppercase tracking-widest mb-4">
+              <h4 className="text-sm font-semibold text-white tracking-normal mb-4">
                 {category}
               </h4>
               <ul className="space-y-3">
@@ -131,15 +122,6 @@ export default function Footer() {
               className="text-[#2563EB] hover:underline"
             >
               @sarcdgdev
-            </a>{" "}
-            · Powered by{" "}
-            <a
-              href="https://quikdb.com"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="text-[#2563EB] hover:underline"
-            >
-              QuikDB
             </a>
           </p>
         </div>

@@ -7,19 +7,40 @@ const words = ["Think.", "Pattern.", "Solve.", "Master."];
 export default function Hero() {
   return (
     <section className="relative min-h-screen flex items-center justify-center overflow-hidden">
-      {/* Video Background */}
-      <video
-        autoPlay
-        muted
-        loop
-        playsInline
-        className="absolute inset-0 w-full h-full object-cover z-0"
-      >
-        <source src="/videos/hero-bg.mp4" type="video/mp4" />
-      </video>
+      {/* The hero used to autoplay a 5.9 MB screen recording here, sitting
+          under an 80 percent opaque overlay, so almost none of it was ever
+          visible. On the mobile data this site is meant to serve, that was
+          the single heaviest thing on the page. The file is kept at
+          frontend/media/hero-bg.mp4, outside public, so it stays in the repo
+          without being copied into every deployment.
 
-      {/* Overlay */}
-      <div className="absolute inset-0 bg-[#0B1220]/80 z-10" />
+          What replaces it is a node lattice drawn in SVG: on brand for the
+          name, under two kilobytes, resolution independent, and static, so
+          it costs nothing to render. */}
+      <div className="absolute inset-0 bg-[#0B1220] z-10" />
+      <svg
+        aria-hidden="true"
+        className="absolute inset-0 w-full h-full z-10 opacity-[0.18]"
+        preserveAspectRatio="xMidYMid slice"
+      >
+        <defs>
+          <pattern
+            id="node-lattice"
+            width="72"
+            height="72"
+            patternUnits="userSpaceOnUse"
+          >
+            <path
+              d="M36 36 L108 36 M36 36 L36 108 M36 36 L108 108"
+              stroke="#2563EB"
+              strokeWidth="1"
+              fill="none"
+            />
+            <circle cx="36" cy="36" r="2.5" fill="#14B8A6" />
+          </pattern>
+        </defs>
+        <rect width="100%" height="100%" fill="url(#node-lattice)" />
+      </svg>
 
       {/* Gradient overlay at bottom */}
       <div className="absolute bottom-0 left-0 right-0 h-32 bg-gradient-to-t from-[#F8FAFC] to-transparent z-10" />
@@ -31,11 +52,11 @@ export default function Hero() {
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.6 }}
-          className="inline-flex items-center gap-2 bg-white/10 backdrop-blur-sm border border-white/20 rounded-full px-4 py-2 mb-8"
+          className="inline-flex items-center gap-2 bg-white/[0.07] border border-white/20 rounded-full px-4 py-2 mb-8"
         >
           <div className="w-2 h-2 rounded-full bg-[#10B981] animate-pulse" />
           <span className="text-white/80 text-sm font-medium">
-            DSA learning, reimagined
+            Arrays and hashing, seven problems
           </span>
         </motion.div>
 
@@ -80,7 +101,7 @@ export default function Hero() {
           className="text-lg md:text-xl text-white/60 max-w-2xl mx-auto mb-10 leading-relaxed"
         >
           Neuronode teaches you to recognize algorithm patterns through Socratic
-          guidance — not solutions. Built for engineers who want to actually
+          guidance, not solutions. Built for engineers who want to actually
           understand DSA, not just pass interviews.
         </motion.p>
 
@@ -101,7 +122,7 @@ export default function Hero() {
 
           <Link
             to="/learn"
-            className="group flex items-center gap-2 bg-white/10 hover:bg-white/20 backdrop-blur-sm border border-white/20 text-white font-semibold px-8 py-4 rounded-xl transition-all duration-300"
+            className="group flex items-center gap-2 bg-white/[0.07] hover:bg-white/[0.14] border border-white/20 text-white font-semibold px-8 py-4 rounded-xl transition-all duration-300"
           >
             <Play className="w-4 h-4" />
             See how it works

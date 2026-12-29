@@ -8,7 +8,7 @@ const panels = [
     icon: BookOpen,
     title: "Learn to think,\nnot memorize.",
     description:
-      "Pick a problem. Struggle with it. Get guided by Socratic hints. Walk away understanding the pattern — not just the solution. Free forever for core features.",
+      "Pick a problem. Struggle with it. Get guided by Socratic hints. Walk away understanding the pattern, not just the solution. Free forever for core features.",
     cta: "Start Learning",
     href: "/signup",
     accent: "#2563EB",
@@ -25,7 +25,7 @@ const panels = [
           <div className="w-2 h-2 rounded-full bg-[#F59E0B]" />
           <div className="w-2 h-2 rounded-full bg-[#10B981]" />
           <span className="ml-2 text-[#94A3B8] text-xs">
-            neuronode — learn mode
+            neuronode, learn mode
           </span>
         </div>
         <div className="space-y-3">
@@ -48,7 +48,7 @@ const panels = [
                 Hint 2
               </span>
               <span className="text-[#94A3B8] text-xs opacity-50">
-                Unlock next hint...
+                Next hint
               </span>
             </div>
           </div>
@@ -61,7 +61,7 @@ const panels = [
     icon: Zap,
     title: "Pressure makes\npatterns permanent.",
     description:
-      "No hints. Timer running. Real interview pressure. Solve it or don't — then see the optimal solution and the faster way to code it. This is where mastery happens.",
+      "No hints. Timer running. Real interview pressure. Solve it or don't. Then see the optimal solution and the faster way to code it. This is where mastery happens.",
     cta: "Enter Test Mode",
     href: "/test",
     accent: "#0B1220",
@@ -79,7 +79,7 @@ const panels = [
             <div className="w-2 h-2 rounded-full bg-white/20" />
             <div className="w-2 h-2 rounded-full bg-white/20" />
             <span className="ml-2 text-white/30 text-xs">
-              neuronode — test mode
+              neuronode, test mode
             </span>
           </div>
           <motion.span
@@ -133,7 +133,7 @@ export default function SplitCTA() {
           viewport={{ once: true }}
           className="text-center mb-16"
         >
-          <span className="inline-block text-[#2563EB] text-sm font-semibold uppercase tracking-widest mb-4">
+          <span className="inline-block text-[#2563EB] text-sm font-semibold tracking-normal mb-4">
             Two Modes
           </span>
           <h2 className="text-4xl md:text-5xl font-bold text-[#1E2937] tracking-tight">
@@ -157,7 +157,7 @@ export default function SplitCTA() {
               >
                 {/* Tag */}
                 <div
-                  className={`inline-flex items-center gap-2 ${panel.tagBg} ${panel.tagColor} px-3 py-1 rounded-full text-xs font-semibold uppercase tracking-widest mb-6`}
+                  className={`inline-flex items-center gap-2 ${panel.tagBg} ${panel.tagColor} px-3 py-1 rounded-full text-xs font-semibold tracking-normal mb-6`}
                 >
                   <Icon className="w-3 h-3" />
                   {panel.tag}
