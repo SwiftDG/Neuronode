@@ -42,7 +42,7 @@ const problems = [
     hints: [
       "Should you include the current element or start fresh?",
       "What happens when your running sum goes negative?",
-      "Track both current sum and maximum seen so far — reset when sum goes negative.",
+      "Track both current sum and maximum seen so far, reset when sum goes negative.",
     ],
     accent: "#14B8A6",
   },
@@ -56,7 +56,7 @@ const problems = [
     hints: [
       "What property do all anagrams in a group share?",
       "Could you use that shared property as a key?",
-      "Sort each string — anagrams produce the same sorted string. Use it as a hashmap key.",
+      "Sort each string, anagrams produce the same sorted string. Use it as a hashmap key.",
     ],
     accent: "#F59E0B",
   },
@@ -70,7 +70,7 @@ const problems = [
     hints: [
       "How would you track what you have already seen?",
       "What structure gives you O(1) lookup and no duplicates?",
-      "Add each element to a Set — if it already exists, you found a duplicate.",
+      "Add each element to a Set, if it already exists, you found a duplicate.",
     ],
     accent: "#EF4444",
   },
@@ -148,7 +148,7 @@ export default function Carousel() {
           viewport={{ once: true }}
           className="text-center mb-16"
         >
-          <span className="inline-block text-[#14B8A6] text-sm font-semibold uppercase tracking-widest mb-4">
+          <span className="inline-block text-[#14B8A6] text-sm font-semibold tracking-normal mb-4">
             Live Preview
           </span>
           <h2 className="text-4xl md:text-5xl font-bold text-white tracking-tight">
@@ -176,7 +176,7 @@ export default function Carousel() {
                 <div className="flex items-center justify-between mb-4">
                   <div className="flex items-center gap-3">
                     <span
-                      className="text-xs font-semibold px-3 py-1 rounded-full font-mono uppercase tracking-widest"
+                      className="text-xs font-semibold px-3 py-1 rounded-full font-mono tracking-normal"
                       style={{
                         backgroundColor: `${p.accent}20`,
                         color: p.accent,
@@ -210,7 +210,7 @@ export default function Carousel() {
               <div className="px-8 py-6">
                 <div className="flex items-center gap-2 mb-4">
                   <Lightbulb className="w-4 h-4 text-[#14B8A6]" />
-                  <span className="text-[#14B8A6] text-sm font-semibold uppercase tracking-widest">
+                  <span className="text-[#14B8A6] text-sm font-semibold tracking-normal">
                     Socratic Hints
                   </span>
                 </div>
@@ -270,7 +270,7 @@ export default function Carousel() {
                       color: p.accent,
                     }}
                   >
-                    ✓ All hints revealed — now try to solve it
+                    ✓ All hints revealed, now try to solve it
                   </div>
                 )}
               </div>

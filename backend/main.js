@@ -82,8 +82,8 @@ You can return the answer in any order.`,
     },
     hints: [
       "Imagine you're looking for two puzzle pieces that fit together to make the target number. As you pick up each piece, what if you checked whether its perfect match is already in a box you've been filling?",
-      "A HashMap (or object in JavaScript) is like a magic box — you can check if something is inside it instantly, no matter how many things are in it. This is called O(1) lookup. As you go through the array, store each number you've seen in this box.",
-      "For each number you see, calculate what number would complete the pair: complement = target - currentNumber. Then check if that complement is already in your box. If it is — you found your pair! If not, put the current number in the box and keep going.",
+      "A HashMap (or object in JavaScript) is like a magic box. You can check if something is inside it instantly, no matter how many things are in it. This is called O(1) lookup. As you go through the array, store each number you've seen in this box.",
+      "For each number you see, calculate what number would complete the pair: complement = target - currentNumber. Then check if that complement is already in your box. If it is, you found your pair. If not, put the current number in the box and keep going.",
     ],
   },
   {
@@ -94,7 +94,7 @@ You can return the answer in any order.`,
     pattern: "Hashset",
     plainEnglish: {
       analogy:
-        "You're a bouncer at a party with a guest list. As each guest arrives, you check if their name is already on your checked-in list. If it is — they're a duplicate!",
+        "You're a bouncer at a party with a guest list. As each guest arrives, you check if their name is already on your checked-in list. If it is, they're a duplicate!",
       task: "Given a list of numbers, return TRUE if any number appears more than once. Return FALSE if all numbers are different.",
       example:
         "List: [1, 2, 3, 1]\n→ We see 1 at the start\n→ We see 1 again at the end\n→ Duplicate found! Answer: true",
@@ -145,8 +145,8 @@ RETURN false (no duplicates found)`,
       java: `class Solution {\n    public boolean containsDuplicate(int[] nums) {\n        // Write your solution here\n        \n    }\n}`,
     },
     hints: [
-      "Think of it like a guest list at a party. As each guest arrives, you check if their name is already on the list. If it is — duplicate found! If not, add their name and move to the next guest.",
-      "A Set is a special collection that only holds unique values. If you try to add something that's already there, it just ignores it. So if you add a number to a Set and the Set's size doesn't increase — that number was already there!",
+      "Think of it like a guest list at a party. As each guest arrives, you check if their name is already on the list. If it is, that is your duplicate. If not, add their name and move to the next guest.",
+      "A Set is a special collection that only holds unique values. If you try to add something that's already there, it just ignores it. So if you add a number to a Set and the Set's size doesn't increase, that number was already there!",
       "Go through each number in the array. Before adding it to your Set, check if it already exists in the Set using the `has()` method. If it does, return true immediately. If you finish the whole array without finding a duplicate, return false.",
     ],
   },
@@ -155,11 +155,11 @@ RETURN false (no duplicates found)`,
     title: "Valid Anagram",
     category: "arrays",
     difficulty: "Easy",
-    pattern: "Hashmap / Frequency Count",
+    pattern: "Hashmap frequency count",
     plainEnglish: {
       analogy:
         "Think of Scrabble tiles. 'listen' and 'silent' use the exact same tiles, just arranged differently. Can you rearrange the tiles from one word to spell the other?",
-      task: "Given two words, check if one word uses the exact same letters as the other — just in a different order.",
+      task: "Given two words, check if one word uses the exact same letters as the other, just in a different order.",
       example:
         '"anagram" and "nagaram"\n→ Both have: a(3), n(1), g(1), r(1), m(1)\n→ Same letters! Answer: true\n\n"rat" and "car"\n→ rat has: r,a,t\n→ car has: c,a,r\n→ Different letters! Answer: false',
       keyQuestion:
@@ -195,7 +195,7 @@ An anagram is a word or phrase formed by rearranging the letters of a different 
       {
         input: 's = "rat", t = "car"',
         output: "false",
-        explanation: "rat has r,a,t but car has c,a,r — different letters.",
+        explanation: "rat has r,a,t but car has c,a,r, different letters.",
       },
     ],
     testCases: [
@@ -214,8 +214,8 @@ An anagram is a word or phrase formed by rearranging the letters of a different 
       java: `class Solution {\n    public boolean isAnagram(String s, String t) {\n        // Write your solution here\n        \n    }\n}`,
     },
     hints: [
-      "Anagrams are like the same ingredients in a different order. 'listen' and 'silent' have the exact same letters — just rearranged. So what do they share? The count of each letter is identical. Start there.",
-      "Build a 'frequency map' — a hashmap where each key is a letter and each value is how many times it appears. For example, 'aab' becomes {a: 2, b: 1}. Build this for both strings.",
+      "Anagrams are like the same ingredients in a different order. 'listen' and 'silent' have the exact same letters, just rearranged. So what do they share? The count of each letter is identical. Start there.",
+      "Build a 'frequency map', a hashmap where each key is a letter and each value is how many times it appears. For example, 'aab' becomes {a: 2, b: 1}. Build this for both strings.",
       "If both strings have the same frequency map, they're anagrams. A quick trick: if the lengths differ, return false immediately. Then build one frequency map for s (adding counts) and use it for t (subtracting counts). If any count goes below 0, they're not anagrams.",
     ],
   },
@@ -224,10 +224,10 @@ An anagram is a word or phrase formed by rearranging the letters of a different 
     title: "Group Anagrams",
     category: "arrays",
     difficulty: "Medium",
-    pattern: "Hashmap / Sorting",
+    pattern: "Hashmap with sorting",
     plainEnglish: {
       analogy:
-        "You have a pile of Scrabble hands and need to group them. Any hand with the same tiles goes in the same group — regardless of order.",
+        "You have a pile of Scrabble hands and need to group them. Any hand with the same tiles goes in the same group, regardless of order.",
       task: "Given a list of words, group all the anagrams together. Words that use the same letters belong in the same group.",
       example:
         '["eat","tea","tan","ate","nat","bat"]\n→ eat, tea, ate all use same letters → one group\n→ tan, nat use same letters → another group\n→ bat has unique letters → its own group',
@@ -291,9 +291,9 @@ An anagram is a word or phrase formed by rearranging the letters of another word
       java: `class Solution {\n    public List<List<String>> groupAnagrams(String[] strs) {\n        // Write your solution here\n        \n    }\n}`,
     },
     hints: [
-      "Think about what all anagrams have in common. 'eat', 'tea', 'ate' — they all contain e, a, t. What if you sorted each word alphabetically? 'eat' → 'aet', 'tea' → 'aet', 'ate' → 'aet'. They all become the same thing!",
+      "Think about what all anagrams have in common. 'eat', 'tea', 'ate' all contain e, a, t. What if you sorted each word alphabetically? 'eat' → 'aet', 'tea' → 'aet', 'ate' → 'aet'. They all become the same thing!",
       "That sorted version is your key. Use a hashmap where the key is the sorted string and the value is a list of all words that sort to that key.",
-      "Go through each word in strs. Sort its letters alphabetically to get the key. Check if that key exists in your hashmap — if yes, add the word to that group. If no, create a new group. At the end, return all the groups (the values of your hashmap).",
+      "Go through each word in strs. Sort its letters alphabetically to get the key. Check if that key exists in your hashmap. If yes, add the word to that group. If no, create a new group. At the end, return all the groups (the values of your hashmap).",
     ],
   },
   {
@@ -301,7 +301,7 @@ An anagram is a word or phrase formed by rearranging the letters of another word
     title: "Top K Frequent Elements",
     category: "arrays",
     difficulty: "Medium",
-    pattern: "Hashmap / Bucket Sort",
+    pattern: "Hashmap with bucket sort",
     plainEnglish: {
       analogy:
         "You're counting votes in an election. After counting, you need to find the top K candidates with the most votes.",
@@ -354,9 +354,9 @@ RETURN the first K numbers from sorted list`,
       java: `class Solution {\n    public int[] topKFrequent(int[] nums, int k) {\n        // Write your solution here\n        \n    }\n}`,
     },
     hints: [
-      "Before finding the 'most frequent', you need to know how frequent each number is. Start by counting — go through the array and use a hashmap to record how many times each number appears. For [1,1,1,2,2,3] you'd get {1:3, 2:2, 3:1}.",
-      "Now you have frequencies. You need the top k. One approach: sort by frequency descending, take first k. But there's a smarter way called bucket sort — create an array of size n+1 where the index represents frequency. Put numbers into their frequency bucket.",
-      "With bucket sort: create array `buckets` where `buckets[3]` contains all numbers that appear exactly 3 times. Then iterate from the highest bucket to lowest, collecting numbers until you have k of them. This runs in O(n) time — faster than sorting!",
+      "Before finding the 'most frequent', you need to know how frequent each number is. Start by counting. Go through the array and use a hashmap to record how many times each number appears. For [1,1,1,2,2,3] you'd get {1:3, 2:2, 3:1}.",
+      "Now you have frequencies. You need the top k. One approach: sort by frequency descending, take first k. But there's a smarter way called bucket sort. Create an array of size n+1 where the index represents frequency. Put numbers into their frequency bucket.",
+      "With bucket sort: create array `buckets` where `buckets[3]` contains all numbers that appear exactly 3 times. Then iterate from the highest bucket to lowest, collecting numbers until you have k of them. This runs in O(n) time, faster than sorting!",
     ],
   },
   {
@@ -364,10 +364,10 @@ RETURN the first K numbers from sorted list`,
     title: "Product of Array Except Self",
     category: "arrays",
     difficulty: "Medium",
-    pattern: "Prefix / Suffix Products",
+    pattern: "Prefix and suffix products",
     plainEnglish: {
       analogy:
-        "You're in a factory assembly line. For each station, you need to know the product of everything made at ALL OTHER stations — not your own.",
+        "You're in a factory assembly line. For each station, you need to know the product of everything made at ALL OTHER stations, not your own.",
       task: "For each number in the list, multiply ALL other numbers together (skip the current one). Return a new list of these products. You cannot divide.",
       example:
         "List: [1,2,3,4]\n→ Position 0: 2×3×4 = 24\n→ Position 1: 1×3×4 = 12\n→ Position 2: 1×2×4 = 8\n→ Position 3: 1×2×3 = 6\n→ Answer: [24,12,8,6]",
@@ -431,7 +431,7 @@ You must write an algorithm that runs in O(n) time and without using the divisio
     title: "Maximum Subarray",
     category: "arrays",
     difficulty: "Medium",
-    pattern: "Kadane's Algorithm / Dynamic Programming",
+    pattern: "Kadane's algorithm",
     plainEnglish: {
       analogy:
         "You're tracking your daily profit/loss as a trader. You want to find the stretch of consecutive days where your total earnings were highest.",
@@ -492,7 +492,7 @@ A subarray is a contiguous non-empty sequence of elements within an array.`,
     },
     hints: [
       "At each position in the array, you have a simple choice: should I extend my current subarray by including this number, or should I start a brand new subarray from here? Think about when starting fresh is smarter than continuing.",
-      "Starting fresh is better when your current running sum is negative — because a negative sum only drags you down. So: if currentSum + nums[i] > nums[i], extend. Otherwise, start fresh at nums[i]. In simpler terms: currentSum = Math.max(nums[i], currentSum + nums[i]).",
+      "Starting fresh is better when your current running sum is negative, because a negative sum only drags you down. So: if currentSum + nums[i] > nums[i], extend. Otherwise, start fresh at nums[i]. In simpler terms: currentSum = Math.max(nums[i], currentSum + nums[i]).",
       "This is called Kadane's Algorithm. Keep two variables: currentSum (the best sum ending at this position) and maxSum (the best you've seen so far). Update maxSum = Math.max(maxSum, currentSum) at each step. Start both at nums[0] and loop from index 1.",
     ],
   },
@@ -556,7 +556,7 @@ Now that they've submitted, explain:
 3. If their approach differs from optimal, briefly explain how to improve it
 4. One key insight that makes this problem click
 
-Keep it educational, encouraging, and under 200 words. No code — just explanation.`,
+Keep it educational, encouraging, and under 200 words. No code, just explanation.`,
           },
         ],
       }),
@@ -602,7 +602,7 @@ Test cases to evaluate against:
 ${JSON.stringify(testCases, null, 2)}
 
 For each test case, determine if the student's logic would pass or fail based on their approach.
-Do NOT actually execute the code — evaluate the logic.
+Do NOT actually execute the code, evaluate the logic.
 
 Respond with ONLY a JSON array (no markdown, no explanation outside JSON):
 [
@@ -638,7 +638,7 @@ app.post("/api/hint", (req, res) => {
   const hint = problem.hints[hintLevel];
   if (!hint)
     return res.json({
-      hint: "You've seen all the hints. Trust your thinking — you have everything you need.",
+      hint: "You've seen all the hints. Trust your thinking, you have everything you need.",
     });
   res.json({ hint });
 });

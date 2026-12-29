@@ -2,15 +2,19 @@ import { useRef } from "react";
 import { motion, useScroll, useTransform } from "framer-motion";
 
 const words = [
-  "Stop",
-  "grinding",
-  "problems",
-  "blindly.",
-  "Start",
-  "understanding",
-  "why",
-  "they",
-  "work.",
+  "Four",
+  "steps,",
+  "from",
+  "a",
+  "problem",
+  "you",
+  "cannot",
+  "see",
+  "into",
+  "a",
+  "pattern",
+  "you",
+  "recognise.",
 ];
 
 const steps = [
@@ -18,7 +22,7 @@ const steps = [
     number: "01",
     title: "Pick a Problem",
     description:
-      "Browse by category. Each problem shows the pattern family it belongs to — so you know exactly what skill you are training.",
+      "Browse by category. Each problem shows the pattern family it belongs to, so you know exactly what skill you are training.",
     color: "#2563EB",
   },
   {
@@ -32,7 +36,7 @@ const steps = [
     number: "03",
     title: "Get Guided",
     description:
-      "Stuck? Each hint is a Socratic question — not the answer. You are always one insight away, never completely lost.",
+      "Stuck? Each hint is a Socratic question, not the answer. You are always one insight away, never completely lost.",
     color: "#8B5CF6",
   },
   {
@@ -113,8 +117,8 @@ export default function HowItWorks() {
               transition={{ delay: 0.8 }}
               className="text-[#64748B] text-lg max-w-xl"
             >
-              Four steps that separate engineers who understand DSA from those
-              who just memorize it.
+              The same loop every time, whether the problem takes you five
+              minutes or an hour.
             </motion.p>
           </motion.div>
 
@@ -155,7 +159,7 @@ export default function HowItWorks() {
             ))}
           </div>
 
-          {/* Teal Gradient Scene — like HackerRank's atmospheric divider */}
+          {/* Teal Gradient Scene, like HackerRank's atmospheric divider */}
           <motion.div
             initial={{ opacity: 0 }}
             whileInView={{ opacity: 1 }}
@@ -187,8 +191,8 @@ export default function HowItWorks() {
                 transition={{ delay: 0.2 }}
                 className="text-[#64748B] text-lg mb-8 max-w-xl mx-auto"
               >
-                Join engineers who stopped grinding LeetCode blindly and started
-                actually understanding algorithms.
+                Built for people who would rather understand an algorithm
+                than memorise its solution.
               </motion.p>
               <motion.a
                 href="/signup"

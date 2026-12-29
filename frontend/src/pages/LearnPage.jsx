@@ -129,7 +129,7 @@ export default function LearnPage() {
       setAnalysis(res.data.analysis);
     } catch (err) {
       setAnalysis(
-        "Analysis unavailable right now. Keep going — your thinking is the real work.",
+        "Analysis unavailable right now. Keep going, your thinking is the real work.",
       );
     } finally {
       setAnalyzing(false);
@@ -269,7 +269,7 @@ export default function LearnPage() {
             >
               <div className="bg-white rounded-2xl border border-[#E2E8F0] overflow-hidden sticky top-24">
                 <div className="px-4 py-3 border-b border-[#E2E8F0] bg-[#F8FAFC]">
-                  <p className="text-xs font-semibold text-[#64748B] uppercase tracking-widest">
+                  <p className="text-xs font-semibold text-[#64748B] tracking-normal">
                     Problems ({problems.length})
                   </p>
                 </div>
@@ -406,7 +406,7 @@ export default function LearnPage() {
                                 : "border-transparent text-[#64748B] hover:text-[#1E2937]"
                             }`}
                           >
-                            {tab === "ai" ? "✨ AI Analysis" : tab}
+                            {tab === "ai" ? "AI analysis" : tab}
                           </button>
                         ))}
                       </div>
@@ -513,7 +513,7 @@ export default function LearnPage() {
                             </button>
                           </div>
 
-                          {/* Description — toggles based on mode */}
+                          {/* Description, toggles based on mode */}
                           <AnimatePresence mode="wait">
                             {plainEnglish && selected.plainEnglish ? (
                               <motion.div
@@ -525,7 +525,7 @@ export default function LearnPage() {
                               >
                                 {/* Analogy */}
                                 <div className="bg-[#ECFDF5] rounded-xl p-4 border border-[#10B981]/20">
-                                  <p className="text-xs font-semibold text-[#10B981] uppercase tracking-widest mb-2">
+                                  <p className="text-xs font-semibold text-[#10B981] tracking-normal mb-2">
                                     Real World Analogy
                                   </p>
                                   <p className="text-[#1E2937] text-sm leading-relaxed">
@@ -535,7 +535,7 @@ export default function LearnPage() {
 
                                 {/* Task */}
                                 <div className="bg-[#F8FAFC] rounded-xl p-4 border border-[#E2E8F0]">
-                                  <p className="text-xs font-semibold text-[#64748B] uppercase tracking-widest mb-2">
+                                  <p className="text-xs font-semibold text-[#64748B] tracking-normal mb-2">
                                     What You Need To Do
                                   </p>
                                   <p className="text-[#1E2937] text-sm leading-relaxed">
@@ -545,7 +545,7 @@ export default function LearnPage() {
 
                                 {/* Example */}
                                 <div className="bg-[#EFF6FF] rounded-xl p-4 border border-[#2563EB]/20">
-                                  <p className="text-xs font-semibold text-[#2563EB] uppercase tracking-widest mb-2">
+                                  <p className="text-xs font-semibold text-[#2563EB] tracking-normal mb-2">
                                     Example (Plain)
                                   </p>
                                   <pre className="text-[#1E2937] text-sm leading-relaxed whitespace-pre-wrap font-mono">
@@ -555,7 +555,7 @@ export default function LearnPage() {
 
                                 {/* Key Question */}
                                 <div className="bg-[#FFFBEB] rounded-xl p-4 border border-[#F59E0B]/20">
-                                  <p className="text-xs font-semibold text-[#F59E0B] uppercase tracking-widest mb-2">
+                                  <p className="text-xs font-semibold text-[#F59E0B] tracking-normal mb-2">
                                     Think About This
                                   </p>
                                   <p className="text-[#1E2937] text-sm leading-relaxed italic">
@@ -565,8 +565,8 @@ export default function LearnPage() {
 
                                 {/* Pseudocode */}
                                 <div className="bg-[#0B1220] rounded-xl p-4">
-                                  <p className="text-xs font-semibold text-[#14B8A6] uppercase tracking-widest mb-3">
-                                    📝 Steps (No Syntax Required)
+                                  <p className="text-xs font-semibold text-[#14B8A6] tracking-normal mb-3">
+                                    Steps, no syntax required
                                   </p>
                                   <pre className="text-white/80 text-xs leading-relaxed whitespace-pre-wrap font-mono">
                                     {selected.plainEnglish.pseudocode}
@@ -596,7 +596,7 @@ export default function LearnPage() {
                                         className="border border-[#E2E8F0] rounded-xl overflow-hidden"
                                       >
                                         <div className="bg-[#F8FAFC] px-4 py-2 border-b border-[#E2E8F0]">
-                                          <span className="text-xs font-semibold text-[#64748B] uppercase tracking-widest">
+                                          <span className="text-xs font-semibold text-[#64748B] tracking-normal">
                                             Example {i + 1}
                                           </span>
                                         </div>
@@ -634,7 +634,7 @@ export default function LearnPage() {
                                 {/* Constraints */}
                                 {selected.constraints && (
                                   <div className="mb-4">
-                                    <p className="text-xs font-semibold text-[#64748B] uppercase tracking-widest mb-2">
+                                    <p className="text-xs font-semibold text-[#64748B] tracking-normal mb-2">
                                       Constraints
                                     </p>
                                     <ul className="space-y-1">
@@ -709,7 +709,7 @@ export default function LearnPage() {
                                 Try the problem yourself first.
                               </p>
                               <p className="text-[#94A3B8] text-xs">
-                                Hints guide your thinking — not the answer.
+                                Hints guide your thinking, not the answer.
                               </p>
                             </div>
                           ) : (
@@ -753,7 +753,7 @@ export default function LearnPage() {
                             </motion.button>
                           ) : (
                             <div className="w-full py-3 bg-[#ECFDF5] border border-[#10B981]/30 text-[#10B981] font-semibold rounded-xl text-center text-sm">
-                              ✓ All hints revealed — now code it up
+                              ✓ All hints revealed, now code it up
                             </div>
                           )}
                         </div>
@@ -904,7 +904,7 @@ export default function LearnPage() {
                             >
                               <div className="flex items-center gap-2 mb-3">
                                 <Sparkles className="w-4 h-4 text-[#8B5CF6]" />
-                                <span className="text-xs font-semibold text-[#8B5CF6] uppercase tracking-widest">
+                                <span className="text-xs font-semibold text-[#8B5CF6] tracking-normal">
                                   Neuronode Analysis
                                 </span>
                               </div>

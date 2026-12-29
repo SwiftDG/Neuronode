@@ -31,7 +31,6 @@ export default function Navbar() {
   const navLinks = [
     { label: "Learn", path: "/learn" },
     { label: "Test Mode", path: "/test" },
-    { label: "Opportunities", path: "/opportunities" },
   ];
 
   useEffect(() => {
@@ -58,7 +57,7 @@ export default function Navbar() {
   const isActive = (path) => location.pathname === path;
 
   return (
-    <nav className="fixed top-0 left-0 right-0 z-50 bg-white/80 backdrop-blur-md border-b border-[#E2E8F0]">
+    <nav className="fixed top-0 left-0 right-0 z-50 bg-white border-b border-[#E2E8F0]">
       <div className="max-w-7xl mx-auto px-6 py-4 flex items-center justify-between">
         {/* Logo */}
         <Link to="/" className="flex items-center gap-2">

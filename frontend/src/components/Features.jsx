@@ -7,12 +7,12 @@ const features = [
     tag: "Core Method",
     title: "Socratic Guidance",
     description:
-      "Neuronode never hands you the answer. It asks the question that leads you there. Each hint is a carefully crafted prompt that pushes your reasoning one layer deeper — until the solution clicks on its own.",
+      "Neuronode never hands you the answer. It asks the question that leads you there. Each hint is a carefully crafted prompt that pushes your reasoning one layer deeper, until the solution clicks on its own.",
     color: "#2563EB",
     bg: "#EFF6FF",
     visual: (
       <div className="bg-[#0B1220] rounded-2xl p-6 font-mono text-sm space-y-3">
-        <div className="text-[#64748B]">// Two Sum — Arrays</div>
+        <div className="text-[#64748B]">// Two Sum, arrays</div>
         <div className="text-[#94A3B8]">
           Given nums = [2,7,11,15], target = 9
         </div>
@@ -43,16 +43,15 @@ const features = [
     tag: "Pattern System",
     title: "Recognition Over Memorization",
     description:
-      "Every DSA problem belongs to a pattern family. Once you see the pattern, every problem in that family becomes solvable. Neuronode teaches the 15 core patterns that cover 90% of all interview problems.",
+      "Every problem belongs to a pattern family. Once you see the pattern, the rest of the family becomes approachable. The current set is seven array and hashing problems, which is where most interview questions start.",
     color: "#8B5CF6",
     bg: "#F5F3FF",
     visual: (
       <div className="bg-[#0B1220] rounded-2xl p-6 space-y-3">
         {[
-          { name: "Hashmap / Two Pointers", count: 7, color: "#2563EB" },
-          { name: "Sliding Window", count: 5, color: "#8B5CF6" },
-          { name: "Binary Search", count: 4, color: "#14B8A6" },
-          { name: "Dynamic Programming", count: 3, color: "#F59E0B" },
+          { name: "Hashmap and hashset", count: 5, color: "#2563EB" },
+          { name: "Prefix and suffix products", count: 1, color: "#8B5CF6" },
+          { name: "Kadane's algorithm", count: 1, color: "#14B8A6" },
         ].map((p) => (
           <div key={p.name}>
             <div className="flex justify-between text-sm mb-1">
@@ -64,7 +63,7 @@ const features = [
             <div className="h-1.5 bg-white/10 rounded-full overflow-hidden">
               <motion.div
                 initial={{ width: 0 }}
-                whileInView={{ width: `${(p.count / 7) * 100}%` }}
+                whileInView={{ width: `${(p.count / 5) * 100}%` }}
                 viewport={{ once: true }}
                 transition={{ duration: 1, delay: 0.3 }}
                 className="h-full rounded-full"
@@ -81,13 +80,13 @@ const features = [
     tag: "Test Mode",
     title: "Pressure Makes Patterns Permanent",
     description:
-      "No hints. Timer running. Pure problem solving. Test Mode replicates the interview environment exactly — then shows you the optimal solution with a faster coding approach when time is up.",
+      "No hints. Timer running. Pure problem solving. Test Mode replicates the interview environment exactly, then shows you the optimal solution with a faster coding approach when time is up.",
     color: "#F59E0B",
     bg: "#FFFBEB",
     visual: (
       <div className="bg-[#0B1220] rounded-2xl p-6 font-mono text-sm">
         <div className="flex justify-between items-center mb-4">
-          <span className="text-white/60 text-xs uppercase tracking-widest">
+          <span className="text-white/60 text-xs tracking-normal">
             Test Mode
           </span>
           <span className="text-[#EF4444] font-bold">12:47</span>
@@ -126,17 +125,17 @@ export default function Features() {
           transition={{ duration: 0.6 }}
           className="max-w-2xl mb-24"
         >
-          <span className="inline-block text-[#2563EB] text-sm font-semibold uppercase tracking-widest mb-4">
+          <span className="inline-block text-[#2563EB] text-sm font-semibold tracking-normal mb-4">
             Why Neuronode
           </span>
           <h2 className="text-5xl font-bold text-[#1E2937] mb-6 leading-tight tracking-tight">
-            Built different.
+            Why it works
             <br />
-            <span className="text-[#2563EB]">By design.</span>
+            <span className="text-[#2563EB]">the way it does.</span>
           </h2>
           <p className="text-[#64748B] text-lg leading-relaxed">
             Every other platform gives you problems and expects you to figure it
-            out. Neuronode teaches you how to think — permanently.
+            out. Neuronode teaches you how to think, permanently.
           </p>
         </motion.div>
 
@@ -159,7 +158,7 @@ export default function Features() {
                 {/* Text Side */}
                 <div className="lg:[direction:ltr]">
                   <div
-                    className="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-semibold uppercase tracking-widest mb-6"
+                    className="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-semibold tracking-normal mb-6"
                     style={{
                       backgroundColor: feature.bg,
                       color: feature.color,
