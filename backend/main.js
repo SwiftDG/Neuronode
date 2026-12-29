@@ -4,6 +4,7 @@ const ANTHROPIC_API_KEY = process.env.ANTHROPIC_API_KEY;
 const express = require("express");
 const cors = require("cors");
 const path = require("path");
+const fs = require("fs");
 
 const app = express();
 app.use(cors());
@@ -702,12 +703,28 @@ Keep it concise, beginner-friendly, and never give the solution directly. Max 15
 });
 
 app.use((req, res) => {
-  res.sendFile(path.join(__dirname, "../frontend/dist/index.html"));
+  // Unknown API paths get JSON, not the SPA shell, so a typo in a request
+  // shows up as a clear 404 instead of a page of HTML.
+  if (req.path.startsWith("/api/")) {
+    return res.status(404).json({ error: "Unknown API route" });
+  }
+  const shell = path.join(__dirname, "../frontend/dist/index.html");
+  if (!fs.existsSync(shell)) {
+    // Serverless deployments serve the built frontend from the CDN, so the
+    // bundle has no dist folder. Nothing to fall back to here.
+    return res.status(404).json({ error: "Not found" });
+  }
+  res.sendFile(shell);
 });
 
-app.listen(process.env.PORT || 5000, () => {
-  console.log(`Neuronode running on ${process.env.PORT || 5000}`);
-});
+// Only bind a port when this file is run directly (local dev, Docker).
+// A serverless handler requires this module instead, and must not open a
+// listener of its own.
+if (require.main === module) {
+  app.listen(process.env.PORT || 5000, () => {
+    console.log(`Neuronode running on ${process.env.PORT || 5000}`);
+  });
+}
 
 
 module.exports = app;
